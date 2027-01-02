@@ -1,17 +1,18 @@
 class Solution:
     def secondHighest(self, s: str) -> int:
-        s1 = set()
+        largest = -1
+        second = -1
 
         for ch in s:
             if ch.isdigit():
-                s1.add(int(ch))
+                num = int(ch)
 
-        res = sorted(s1, reverse = True)
+                if num > largest:
+                    second = largest
+                    largest = num
 
-        if len(res) > 1:
-            return res[1]
+                elif largest > num > second:
+                    second = num
 
-        else:
-            return -1
-
+        return second
         
